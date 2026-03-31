@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cook with AI</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="input-error" class="error-toast" role="alert">
+    <span class="error-text"></span>
+    <button class="error-dismiss" id="error-dismiss" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <div id="app">
+    <aside id="history-sidebar">
+      <h2>History</h2>
+      <ul id="history-list"></ul>
+    </aside>
+
+    <main>
+      <!-- Section 1: Input -->
+      <section id="input-section" class="section active">
+        <h1>Cook with AI</h1>
+        <p class="subtitle">Enter ingredients you have or a dish name to get a custom recipe.</p>
+        <textarea
+          id="query-input"
+          maxlength="500"
+          placeholder="Enter ingredients or a dish name..."></textarea>
+        <span id="char-count" class="char-count">0 / 500</span>
+        <div id="example-chips">
+          <button class="chip" type="button">Quick weeknight pasta</button>
+          <button class="chip" type="button">I have eggs, cheese, and spinach</button>
+          <button class="chip" type="button">Beginner-friendly stir fry</button>
+          <button class="chip" type="button">Something with chicken and garlic</button>
+        </div>
+        <button id="cook-btn" type="button">Cook</button>
+      </section>
+
+      <!-- Section 2: Loading -->
+      <section id="loading-section" class="section">
+        <div class="spinner"></div>
+        <p>Generating your recipe...</p>
+      </section>
+
+      <!-- Section 3: Recipe display -->
+      <section id="recipe-section" class="section">
+        <div id="recipe-card"></div>
+        <button id="regenerate-btn" type="button">Try a different recipe</button>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>AI-generated recipes — verify food safety practices before cooking.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
